@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Web Dev Catalog — An interactive learning playground for beginners to explore HTML and CSS concepts visually.">
+  <title>Web Dev Catalog — Interactive HTML &amp; CSS Learning</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
+</head>
+<body>
+
+  <!-- Animated background blobs -->
+  <div class="bg-gradient-animated"></div>
+
+  <!-- Global Progress Bar -->
+  <div class="mastery-progress-container" id="mastery-progress-container">
+    <div class="mastery-progress-bar" id="mastery-progress-bar"></div>
+    <span class="mastery-text" id="mastery-text">0% Mastered</span>
+  </div>
+
+  <!-- Mobile sidebar overlay -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- Mobile sidebar toggle -->
+  <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+
+  <!-- ========== APP CONTAINER ========== -->
+  <div class="app-container">
+
+    <!-- ========== SIDEBAR ========== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="logo-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 19.5C4 18.837 4.26339 18.2011 4.73223 17.7322C5.20107 17.2634 5.83696 17 6.5 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6.5 2H20V22H6.5C5.83696 22 5.20107 21.7366 4.73223 21.2678C4.26339 20.7989 4 20.163 4 19.5V4.5C4 3.83696 4.26339 3.20107 4.73223 2.73223C5.20107 2.26339 5.83696 2 6.5 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 6H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M10 14H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h1>Web Dev Catalog<span>Interactive Learning</span></h1>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <!-- All -->
+        <p class="nav-section-title">Browse</p>
+        <a class="nav-item active" data-sub="all" href="#">
+          <span class="nav-icon">🏠</span> All Concepts
+          <span class="nav-count" id="nav-count-all"></span>
+        </a>
+
+        <!-- CSS Categories -->
+        <p class="nav-section-title">CSS</p>
+        <a class="nav-item" data-sub="CSS Basics" href="#">
+          <span class="nav-icon">🎨</span> CSS Basics
+        </a>
+        <a class="nav-item" data-sub="Layout" href="#">
+          <span class="nav-icon">📦</span> Layout
+        </a>
+        <a class="nav-item" data-sub="Flexbox" href="#">
+          <span class="nav-icon">📐</span> Flexbox
+        </a>
+        <a class="nav-item" data-sub="Grid" href="#">
+          <span class="nav-icon">🔲</span> Grid
+        </a>
+        <a class="nav-item" data-sub="Typography" href="#">
+          <span class="nav-icon">🔤</span> Typography
+        </a>
+        <a class="nav-item" data-sub="Box Model" href="#">
+          <span class="nav-icon">📦</span> Box Model
+        </a>
+        <a class="nav-item" data-sub="Effects" href="#">
+          <span class="nav-icon">✨</span> Effects
+        </a>
+        <a class="nav-item" data-sub="Responsive Design" href="#">
+          <span class="nav-icon">📱</span> Responsive
+        </a>
+        <a class="nav-item" data-sub="Advanced CSS" href="#">
+          <span class="nav-icon">🔧</span> Advanced CSS
+        </a>
+        <a class="nav-item" data-sub="Units" href="#">
+          <span class="nav-icon">📏</span> Units
+        </a>
+
+        <!-- HTML Categories -->
+        <p class="nav-section-title">HTML</p>
+        <a class="nav-item" data-sub="Forms" href="#">
+          <span class="nav-icon">📋</span> Forms
+        </a>
+        <a class="nav-item" data-sub="Tables" href="#">
+          <span class="nav-icon">📊</span> Tables
+        </a>
+        <a class="nav-item" data-sub="Semantic HTML" href="#">
+          <span class="nav-icon">🏗️</span> Semantic HTML
+        </a>
+        <a class="nav-item" data-sub="Lists" href="#">
+          <span class="nav-icon">📃</span> Lists
+        </a>
+        <a class="nav-item" data-sub="Images & Media" href="#">
+          <span class="nav-icon">🖼️</span> Images &amp; Media
+        </a>
+        <a class="nav-item" data-sub="Accessibility" href="#">
+          <span class="nav-icon">♿</span> Accessibility
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-toggle-btn" id="theme-toggle">
+          <span class="nav-icon" id="theme-icon">🌙</span>
+          Dark Mode
+          <div class="toggle-track"></div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main class="main-content">
+
+      <!-- Header / Toolbar -->
+      <header class="main-header">
+        <div class="search-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="search-input" id="search-input"
+                 placeholder="Search or 'mastered'..."
+                 autocomplete="off">
+        </div>
+
+        <div class="filter-group">
+          <select class="filter-select" id="filter-category" aria-label="Filter by category">
+            <option value="all">All Types</option>
+            <option value="css">CSS</option>
+            <option value="html">HTML</option>
+          </select>
+
+          <select class="filter-select" id="filter-difficulty" aria-label="Filter by difficulty">
+            <option value="all">All Levels</option>
+            <option value="beginner">Beginner</option>
+            <option value="intermediate">Intermediate</option>
+            <option value="advanced">Advanced</option>
+          </select>
+        </div>
+
+        <button class="toolbar-btn" id="shuffle-btn" data-tooltip="Shuffle Cards" aria-label="Shuffle cards">
+          🔀
+        </button>
+      </header>
+
+      <!-- Stats Section -->
+      <section class="hero-section">
+        <div class="hero-stats" id="stats-container">
+          <!-- Stats cards injected by JS -->
+        </div>
+      </section>
+
+      <!-- Cards Grid -->
+      <section class="cards-section">
+        <div class="section-header">
+          <h2>Explore Concepts</h2>
+          <span class="result-count" id="result-count"></span>
+        </div>
+        <div class="cards-grid" id="cards-grid">
+          <!-- Concept cards injected by JS -->
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ========== MODAL ========== -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div class="modal-icon css-icon" id="modal-icon">🎨</div>
+        <div class="modal-title-area">
+          <h2 id="modal-title">Concept Title</h2>
+          <p class="modal-subtitle" id="modal-subtitle">Category · Difficulty</p>
+        </div>
+        <button class="modal-close" id="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Modal content injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Tooltip element -->
+  <div id="tooltip" class="tooltip" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
